@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechnoPhoenix 25-26</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+    background:#0b0e14;
+    color:#fff;
+    font-family:'Poppins',sans-serif;
+}
+
+/* SECTIONS */
+section{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+/* PAGE 1 */
+.page-one{
+    background:linear-gradient(rgba(0,0,0,.85),rgba(0,0,0,.85)),
+    url('https://images.unsplash.com/photo-1518770660439-4636190af475');
+    background-size:cover;
+    background-position:center;
+}
+.page-one h1{
+    font-family:'Orbitron',sans-serif;
+    font-size:clamp(2rem,6vw,3.2rem);
+    color:#00d4ff;
+    letter-spacing:5px;
+    text-shadow:0 0 20px #00d4ff;
+}
+
+/* PAGE 2 */
+.page-two{
+    background:#111827;
+    position:relative;
+}
+.jubilee-card{
+    background:rgba(251,191,36,.08);
+    padding:30px;
+    border:2px solid #fbbf24;
+    border-radius:20px;
+    max-width:520px;
+}
+.jubilee-card h2{color:#fbbf24}
+
+/* College Logo */
+.college-logo{
+    position:absolute;
+    top:20px;
+    left:20px;
+    width:80px;
+    height:auto;
+    border-radius:10px;
+    border:2px solid #fbbf24;
+}
+
+/* College Name Banner */
+.college-banner{
+    background:#fbbf24;
+    color:#0b0e14;
+    font-weight:bold;
+    padding:10px 20px;
+    border-radius:12px;
+    display:inline-block;
+    margin-bottom:15px;
+}
+
+/* PAGE 3 */
+.page-three{background:#0f172a}
+
+/* FILTER */
+.filter-bar{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:20px;
+}
+.filter-btn{
+    padding:10px 16px;
+    border-radius:20px;
+    border:1px solid #38bdf8;
+    background:transparent;
+    color:#38bdf8;
+    cursor:pointer;
+}
+.filter-btn.active,
+.filter-btn:hover{
+    background:#38bdf8;
+    color:#000;
+}
+
+/* EVENT GRID */
+.event-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    max-width:1100px;
+    width:100%;
+}
+
+/* EVENT CARD */
+.event-card{
+    background:#1e293b;
+    padding:20px;
+    border-radius:16px;
+    border:1px solid #38bdf8;
+    transition:.3s;
+}
+.event-icon{
+    font-size:2rem;
+    margin-bottom:6px;
+}
+@media (hover:hover){
+.event-card:hover{
+    transform:translateY(-6px) scale(1.04);
+    box-shadow:0 0 25px #38bdf8;
+}
+}
+
+/* BUTTONS */
+.register-btn,.rules-btn{
+    margin-top:10px;
+    padding:10px 16px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+    font-size:.8rem;
+}
+.register-btn{background:#00d4ff;color:#000}
+.rules-btn{background:#fbbf24;color:#000}
+
+/* BADGES */
+.badge{
+    display:inline-block;
+    padding:4px 10px;
+    border-radius:12px;
+    font-size:.7rem;
+}
+.boys{background:#3b82f6}
+.girls{background:#ec4899}
+
+/* MODAL */
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.85);
+    justify-content:center;
+    align-items:center;
+    z-index:2000;
+}
+.modal-content{
+    background:#fff;
+    color:#000;
+    width:90%;
+    max-width:600px;
+    max-height:90%;
+    padding:20px;
+    border-radius:14px;
+    overflow:auto;
+}
+.close{
+    text-align:right;
+    font-size:24px;
+    cursor:pointer;
+}
+
+/* PAGE 4: PHOTO GALLERY */
+.page-four{
+    background:#111827;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px 20px;
+}
+
+.gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    max-width:1100px;
+    width:100%;
+}
+
+.gallery-grid img{
+    width:100%;
+    border-radius:12px;
+    border:2px solid #38bdf8;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.gallery-grid img:hover{
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #38bdf8;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    .event-grid{grid-template-columns:repeat(2,1fr)}
+    .gallery-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+    .event-grid{grid-template-columns:1fr}
+    .gallery-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<section class="page-one">
+<p style="letter-spacing:3px;font-size:.85rem">E-FEST PRESENTING</p>
+<h1>TECHNOPHOENIX 25-26</h1>
+<p style="margin-top:30px;color:#38bdf8">▼ Scroll Down</p>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page-two">
+  <!-- College Logo directly from Desktop -->
+  <img 
+      src="file:///C:/Users/91932/OneDrive/Desktop/Aishu/ckt.png" 
+      alt="College Logo" 
+      class="college-logo">
+
+  <div class="jubilee-card">
+    <p>ON THE OCCASION OF</p>
+    <h2>DIAMOND JUBILEE</h2>
+    <h3>75th Year Celebration</h3>
+    <p style="margin-top:15px;color:#fbbf24">Hon. Shri Ramseth Thakur Saheb</p>
+    <hr style="margin:20px 0;border:.5px solid #fbbf24">
+
+    <!-- College Name Banner -->
+    <div class="college-banner">
+      Changu Kana Thakur Arts, Commerce and Science College, New Panvel
+    </div>
+
+    <p>Department of Computer Science & IT</p>
+  </div>
+</section>
+
+<!-- PAGE 3: EVENTS -->
+<section class="page-three">
+<h2 style="margin-bottom:15px;color:#00d4ff">🏆 FEST EVENTS</h2>
+
+<div class="filter-bar">
+<button class="filter-btn active" onclick="filterEvents('all',this)">All</button>
+<button class="filter-btn" onclick="filterEvents('tech',this)">Tech</button>
+<button class="filter-btn" onclick="filterEvents('gaming',this)">Gaming</button>
+<button class="filter-btn" onclick="filterEvents('fun',this)">Fun</button>
+</div>
+
+<div class="event-grid">
+
+<!-- Inauguration -->
+<div class="event-card fun">
+<div class="event-icon">🎉</div>
+<strong>Inauguration</strong>
+<p>📅 19 Jan 2026 | ⏰ 11:00 AM | 📍 Resource Center Room 118</p>
+</div>
+
+<!-- Kill the Bugs -->
+<div class="event-card tech">
+<div class="event-icon">🐞</div>
+<strong>Kill the Bugs</strong>
+<p>📅 19 Jan | ⏰ 1:30 PM | 📍 CS Lab</p>
+</div>
+
+<!-- Logo Designing -->
+<div class="event-card tech">
+<div class="event-icon">🎨</div>
+<strong>Logo Designing</strong>
+<p>📅 19 Jan | ⏰ 2:30 PM | 📍 Room 325</p>
+<button class="rules-btn" onclick="openRules()">View Rules</button>
+<button class="register-btn" onclick="openForm('https://docs.google.com/forms/d/e/1FAIpQLSexkQ1gLz5PPRqjvJnWq-bdybJAqKZcf7wO6NuI9aIChbT8tw/viewform')">Register</button>
+</div>
+
+<!-- Web Rapid App -->
+<div class="event-card tech">
+<div class="event-icon">💻</div>
+<strong>Web Rapid App</strong>
+<p>📅 19 Jan | ⏰ 10:00 AM | 📍 IT Lab</p>
+<button class="rules-btn" onclick="openWebRules()">View Rules</button>
+<button class="register-btn">On-Spot</button>
+</div>
+
+<!-- LAN Gaming -->
+<div class="event-card gaming">
+<div class="event-icon">🎮</div>
+<strong>LAN Gaming</strong>
+<p>📅 19 Jan | ⏰ 3:30 PM | 📍 Room 14</p>
+<button class="register-btn" onclick="openForm('https://forms.gle/RVuq3Bcxmv8ngXC66')">Register(Boys)</button>
+<button class="register-btn" onclick="openForm('https://forms.gle/R8mVbNeAWvtknsaW7')">Register(Girls)</button>
+</div>
+
+<!-- LAN Gaming Finals -->
+<div class="event-card gaming">
+<div class="event-icon">🏆</div>
+<strong>LAN Gaming Finals</strong>
+<p>📅 19 Jan | ⏰ 2:30 PM | 📍 Resource Center Room 118</p>
+</div>
+
+<!-- Debate -->
+<div class="event-card fun">
+<div class="event-icon">🎤</div>
+<strong>Debate</strong>
+<p>📅 20 Jan | ⏰ 11:00 AM | 📍 Resource Center Room 118</p>
+<button class="register-btn" onclick="openForm('https://docs.google.com/forms/d/e/1FAIpQLSd6XBJYVbvNhvgbzXO-0Dji_W-CSZM5gariarYrJyzY3A-l4A/viewform')">Register</button>
+</div>
+
+<!-- Caption the Pic -->
+<div class="event-card fun">
+<div class="event-icon">🖼️</div>
+<strong>Caption the Pic</strong>
+<p>📅 20 Jan | ⏰ 12:00 PM | 📍 Resource Center Room 118</p>
+<button class="register-btn" onclick="openForm('#')">Register</button>
+</div>
+
+<!-- Quiz -->
+<div class="event-card fun">
+<div class="event-icon">❓</div>
+<strong>Quiz Finals</strong>
+<p>📅 20 Jan | ⏰ 1:00 PM | 📍 Resource Center Room 118</p>
+</div>
+
+<!-- Prize Distribution -->
+<div class="event-card fun">
+<div class="event-icon">🏅</div>
+<strong>Prize Distribution</strong>
+<p>📅 20 Jan | ⏰ 3:30 PM | 📍 Resource Center Room 118</p>
+</div>
+
+</div>
+</section>
+
+<!-- PAGE 4: PHOTO GALLERY -->
+<section class="page-four">
+<h2 style="margin-bottom:20px;color:#00d4ff">📸 Photo Gallery</h2>
+
+<div class="gallery-grid">
+  <!-- Removed placeholders -->
+</div>
+
+<div style="margin-top:20px; text-align:center;">
+  <input type="file" id="photoUpload" accept="image/*" multiple>
+  <button onclick="uploadPhotos()" style="margin-left:10px;padding:10px 16px;border-radius:20px;background:#00d4ff;color:#000;border:none;cursor:pointer;">Upload Photos</button>
+</div>
+</section>
+
+<!-- MODAL -->
+<div id="modal" class="modal">
+<div class="modal-content">
+<div class="close" onclick="closeModal()">✖</div>
+<div id="modalBody"></div>
+</div>
+</div>
+
+<script>
+function filterEvents(cat,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.event-card').forEach(card=>{
+    card.style.display=(cat==='all'||card.classList.contains(cat))?'block':'none';
+  });
+}
+
+function openForm(url){
+  document.getElementById("modalBody").innerHTML=
+  `<iframe src="${url}" style="width:100%;height:80vh;border:none"></iframe>`;
+  document.getElementById("modal").style.display="flex";
+}
+
+function openRules(){
+  document.getElementById("modalBody").innerHTML=`
+    <h2>🎨 Logo Designing Rules</h2>
+    <ul style="text-align:left;margin-top:10px">
+      <li>Total time: <b>30 minutes</b></li>
+      <li>Logo must be related to the given topic</li>
+      <li>Design can be made using pencils, crayons, markers or paint on plain paper</li>
+      <li>Logo should be simple, not complicated or confusing</li>
+      <li>All entries must be the contestant’s original work</li>
+      <li>Best logo design will be declared the winner</li>
+    </ul>`;
+  document.getElementById("modal").style.display="flex";
+}
+
+function openWebRules(){
+  document.getElementById("modalBody").innerHTML=`
+    <h2>💻 Web Rapid Application Rules</h2>
+    <ul style="text-align:left;margin-top:10px">
+      <li>The competition will be conducted class wise.</li>
+      <li>For FY class, the language options are C++ / Python.</li>
+      <li>For SY class, the language options are Python / Java.</li>
+      <li>For TY and M.Sc. class, the language options are Python / Java.</li>
+      <li>Time Duration: <b>15 minutes</b></li>
+      <li>Event Timing: <b>19 Jan | 10:00 AM</b></li>
+      <li>Venue: <b>IT Lab</b></li>
+    </ul>`;
+  document.getElementById("modal").style.display="flex";
+}
+
+function closeModal(){
+  document.getElementById("modal").style.display="none";
+}
+
+// PHOTO UPLOAD FUNCTION
+function uploadPhotos(){
+  const input = document.getElementById('photoUpload');
+  const gallery = document.querySelector('.gallery-grid');
+
+  Array.from(input.files).forEach(file => {
+    const reader = new FileReader();
+    reader.onload = function(e){
+      const img = document.createElement('img');
+      img.src = e.target.result;
+      gallery.appendChild(img);
+    }
+    reader.readAsDataURL(file);
+  });
+
+  input.value = '';
+}
+</script>
+
+</body>
+</html>
